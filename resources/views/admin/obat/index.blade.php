@@ -15,6 +15,18 @@
         </a>
     </div>
 
+        {{-- Export --}}
+    <div class="flex gap-2 mb-4">
+        <a href="{{ route('export.obat.excel') }}"
+            class="inline-flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-xs font-semibold rounded-lg transition">
+            <i class="fas fa-file-excel"></i> Export Excel
+        </a>
+        <a href="{{ route('export.obat.pdf') }}"
+            class="inline-flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-lg transition">
+            <i class="fas fa-file-pdf"></i> Export PDF
+        </a>
+    </div>
+
     {{-- Card --}}
     <div class="card bg-base-100 shadow-md rounded-2 border">
         <div class="card-body p-0">
@@ -27,6 +39,7 @@
                         <tr>
                             <th class="px-6 py-4">Nama Obat</th>
                             <th class="px-6 py-4">Kemasan</th>
+                            <th class="px-6 py-4">Stok</th>
                             <th class="px-6 py-4">Harga</th>
                             <th class="px-6 py-4 text-right">Aksi</th>
                         </tr>
@@ -45,6 +58,13 @@
                                 <span class="inline-block px-3 py-1 text-xs font-semibold 
                                              rounded-full bg-green-100 text-green-600">
                                     {{ $obat->kemasan ?? '-' }}
+                                </span>
+                            </td>
+
+                            <td class="px-6 py-4">
+                                <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full
+                                    {{ $obat->stok > 0 ? 'bg-blue-100 text-blue-600' : 'bg-red-100 text-red-600' }}">
+                                    {{ $obat->stok > 0 ? $obat->stok : 'Habis' }}
                                 </span>
                             </td>
 
@@ -85,7 +105,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="4" class="text-center py-12 text-slate-400">
+                            <td colspan="5" class="text-center py-12 text-slate-400">
                                 <i class="fas fa-inbox text-3xl mb-3 block"></i>
                                 Belum ada data obat
                             </td>

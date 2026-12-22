@@ -30,8 +30,10 @@
                         @foreach ($obats as $obat)
                             <option value="{{ $obat->id }}"
                                 data-nama="{{ $obat->nama_obat }}"
-                                data-harga="{{ $obat->harga }}">
-                                {{ $obat->nama_obat }} - Rp{{ number_format($obat->harga) }}
+                                data-harga="{{ $obat->harga }}"
+                                @disabled($obat->stok < 1)>
+                                {{ $obat->nama_obat }} - Rp{{ number_format($obat->harga, 0, ',', '.') }}
+                                ({{ $obat->stok > 0 ? 'stok: ' . $obat->stok : 'habis' }})
                             </option>
                         @endforeach
                     </select>
@@ -47,6 +49,13 @@
 
                     <input type="hidden" name="biaya_periksa" id="biaya_periksa" value="0">
                     <input type="hidden" name="obat_json" id="obat_json">
+
+                    @error('obat_json')
+                    <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                    @enderror
+                    @error('id_daftar_poli')
+                    <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 {{-- Total Harga --}}
@@ -57,6 +66,7 @@
                     <div class="input input-bordered w-full rounded-lg flex items-center bg-slate-50 text-slate-700 font-bold" id="total-harga">
                         Rp 0
                     </div>
+                    <p class="text-xs text-slate-400 mt-1">Total obat. Biaya jasa dokter Rp 150.000 ditambahkan otomatis saat disimpan.</p>
                 </div>
 
                 {{-- Catatan --}}
